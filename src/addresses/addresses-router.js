@@ -1,105 +1,143 @@
-const express = require('express')
-const AddressesService = require('./addresses-service')
-const logger = require('../logger')
+const express = require("express");
+const AddressesService = require("./addresses-service");
+const logger = require("../logger");
+const { requireAuth } = require("../middleware/jwt-auth");
 
-const addressesRouter = express.Router()
-const jsonParser = express.json()
+const addressesRouter = express.Router();
+const jsonParser = express.json();
 
 addressesRouter
-  .route('/')
+  .route("/")
   .get((req, res, next) => {
-      const knexInstance = req.app.get('db')
-      AddressesService.getAllAddresses(knexInstance)
-        .then(addresses => {
-            res.json(addresses)
-        })
-        .catch(next)
-    
+    const knexInstance = req.app.get("db");
+    AddressesService.getAllAddresses(knexInstance)
+      .then((addresses) => {
+        res.json(addresses);
+      })
+      .catch(next);
   })
   .post(jsonParser, (req, res, next) => {
-    const { number, street, city, state, zip, name, email, gospelpresentation, newsalvations, notes} = req.body
-    const newAddress = { number, street, city, state, zip, name, email, gospelpresentation, newsalvations, notes}
+    const {
+      team,
+      number,
+      street,
+      apt,
+      city,
+      state,
+      zip,
+      name,
+      email,
+      gospelpresentation,
+      newsalvations,
+      notes,
+    } = req.body;
+    const newAddress = {
+      team,
+      number,
+      street,
+      apt,
+      city,
+      state,
+      zip,
+      name,
+      email,
+      gospelpresentation,
+      newsalvations,
+      notes,
+    };
 
-    for (const field of ['number','street', 'city', 'state']) {
+    for (const field of ["number", "street", "city", "state"]) {
       if (!newAddress[field]) {
-        logger.error(`${field} is required`)
-        return res.status(400).send(`'${field}' is required`)
+        logger.error(`${field} is required`);
+        return res.status(400).send(`'${field}' is required`);
       }
     }
 
-  AddressesService.insertAddress(
-    req.app.get('db'),
-    newAddress
-  )
-  // provides selected reading plan, as well as, an interactive comprehensive reading quiz.
-    .then(address => {
-      res
-        .status(201)
-        .location(`addresses/${address.id}`)
-        .json((address))
-    })
-    .catch(next)
-})
+    AddressesService.insertAddress(req.app.get("db"), newAddress)
+      // provides selected reading plan, as well as, an interactive comprehensive reading quiz.
+      .then((address) => {
+        res.status(201).location(`addresses/${address.id}`).json(address);
+      })
+      .catch(next);
+  });
 
-
-  addressesRouter
-  .route('/:addressId')
+addressesRouter
+  .route("/:addressId")
   .all((req, res, next) => {
-    AddressesService.getById(
-      req.app.get('db'),
-      req.params.addressId
-    )
-      .then(address => {
+    AddressesService.getById(req.app.get("db"), req.params.addressId)
+      .then((address) => {
         if (!address) {
           return res.status(404).json({
-            error: { message: `Address doesn't exist` }
-          })
+            error: { message: `Address doesn't exist` },
+          });
         }
-        res.address = address
-        next()
+        res.address = address;
+        next();
       })
-      .catch(next)
+      .catch(next);
   })
 
   .get((req, res, next) => {
-    const knexInstance = req.app.get('db')
+    const knexInstance = req.app.get("db");
     AddressesService.getById(knexInstance, req.params.addressId)
-      .then(address => {
+      .then((address) => {
         if (!address) {
           return res.status(404).json({
-            error: { message: `Address doesn't exist` }
-          })
+            error: { message: `Address doesn't exist` },
+          });
         }
-        res.json(address)
+        res.json(address);
       })
-      .catch(next)
+      .catch(next);
   })
- 
-  .delete((req, res, next) => {
-    AddressesService.deleteAddress(
-      req.app.get('db'),
-      req.params.addressId
-    )
-      .then(numRowsAffected => {
-        res.status(204).end()
-      })
-      .catch(next)
-})
 
+  .delete((req, res, next) => {
+    AddressesService.deleteAddress(req.app.get("db"), req.params.addressId)
+      .then((numRowsAffected) => {
+        res.status(204).end();
+      })
+      .catch(next);
+  })
 
   .patch(jsonParser, (req, res, next) => {
-    const {number, street, city, state, zip, name, email, gospelpresentation, newsalvations, notes} = req.body
-    const addressToUpdate = { number, street, city, state, zip, name, email, gospelpresentation, newsalvations, notes}
+    const {
+      team,
+      number,
+      street,
+      apt,
+      city,
+      state,
+      zip,
+      name,
+      email,
+      gospelpresentation,
+      newsalvations,
+      notes,
+    } = req.body;
+    const addressToUpdate = {
+      team,
+      number,
+      street,
+      apt,
+      city,
+      state,
+      zip,
+      name,
+      email,
+      gospelpresentation,
+      newsalvations,
+      notes,
+    };
 
-      AddressesService.updateAddress(
-        req.app.get('db'),
-        req.params.addressId,
-        addressToUpdate
-        )
-        .then(numRowsAffected => {
-            res.status(204).end()
-        })
-        .catch(next)
-    })
+    AddressesService.updateAddress(
+      req.app.get("db"),
+      req.params.addressId,
+      addressToUpdate
+    )
+      .then((numRowsAffected) => {
+        res.status(204).end();
+      })
+      .catch(next);
+  });
 
-module.exports = addressesRouter
+module.exports = addressesRouter;
