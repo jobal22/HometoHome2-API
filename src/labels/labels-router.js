@@ -17,13 +17,13 @@ labelsRouter
       .catch(next);
   })
   .post(jsonParser, (req, res, next) => {
-    const { name, classRoom } = req.body;
+    const { name, classroom } = req.body;
     const newLabel = {
       name,
-      classRoom,
+      classroom,
     };
 
-    for (const field of ["name", "classRoom"]) {
+    for (const field of ["name", "classroom"]) {
       if (!newLabel[field]) {
         logger.error(`${field} is required`);
         return res.status(400).send(`'${field}' is required`);
