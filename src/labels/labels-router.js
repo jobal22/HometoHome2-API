@@ -18,7 +18,7 @@ labelsRouter
   })
   .post(jsonParser, (req, res, next) => {
     const { name, classRoom } = req.body;
-    const newLabels = {
+    const newLabel = {
       name,
       classRoom,
     };
