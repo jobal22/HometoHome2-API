@@ -19,6 +19,7 @@ addressesRouter
   .post(jsonParser, (req, res, next) => {
     const {
       team,
+      team_leader,
       number,
       street,
       apt,
@@ -33,6 +34,7 @@ addressesRouter
     } = req.body;
     const newAddress = {
       team,
+      team_leader,
       number,
       street,
       apt,
@@ -102,6 +104,7 @@ addressesRouter
   .patch(jsonParser, (req, res, next) => {
     const {
       team,
+      team_leader,
       number,
       street,
       apt,
@@ -116,6 +119,7 @@ addressesRouter
     } = req.body;
     const addressToUpdate = {
       team,
+      team_leader,
       number,
       street,
       apt,
