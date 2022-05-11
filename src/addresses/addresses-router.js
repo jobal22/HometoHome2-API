@@ -30,6 +30,7 @@ addressesRouter
       email,
       gospelpresentation,
       newsalvations,
+      follow_up,
       notes,
     } = req.body;
     const newAddress = {
@@ -45,6 +46,7 @@ addressesRouter
       email,
       gospelpresentation,
       newsalvations,
+      follow_up,
       notes,
     };
 
@@ -115,6 +117,7 @@ addressesRouter
       email,
       gospelpresentation,
       newsalvations,
+      follow_up,
       notes,
     } = req.body;
     const addressToUpdate = {
@@ -130,6 +133,7 @@ addressesRouter
       email,
       gospelpresentation,
       newsalvations,
+      follow_up,
       notes,
     };
 
