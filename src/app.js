@@ -26,7 +26,6 @@ app.use("/api/addresses", addressesRouter);
 app.use("/api/lists", listsRouter);
 app.use("/api/labels", labelsRouter);
 app.use("/api/auth", authRouter);
-app.use("/api/users", userRouter);
 
 app.use(function errorHandler(error, req, res, next) {
   let response;
