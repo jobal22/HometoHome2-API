@@ -9,7 +9,7 @@ const jsonParser = express.json();
 
 addressesRouter
   .route("/")
-  .get(authToken, (req, res, next) => {
+  .get((req, res, next) => {
     const knexInstance = req.app.get("db");
     AddressesService.getAllAddresses(knexInstance)
       .then((addresses) => {
