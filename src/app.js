@@ -28,6 +28,7 @@ app.use("/api/lists", listsRouter);
 app.use("/api/labels", labelsRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/users", usersRouter);
+app.use("/auth", require("./users/auth"));
 
 app.use(function errorHandler(error, req, res, next) {
   let response;

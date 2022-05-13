@@ -2,13 +2,14 @@ const express = require("express");
 const AddressesService = require("./addresses-service");
 const logger = require("../logger");
 const { requireAuth } = require("../middleware/jwt-auth");
+const authToken = require("../middleware/authenticateToken");
 
 const addressesRouter = express.Router();
 const jsonParser = express.json();
 
 addressesRouter
   .route("/")
-  .get((req, res, next) => {
+  .get(authToken, (req, res, next) => {
     const knexInstance = req.app.get("db");
     AddressesService.getAllAddresses(knexInstance)
       .then((addresses) => {
