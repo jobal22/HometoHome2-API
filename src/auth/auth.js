@@ -1,5 +1,5 @@
 const express = require("express");
-const router = express.Router();
+const authRouter = express.Router();
 const { check, validationResult } = require("express-validator");
 const bcrypt = require("bcrypt");
 const JWT = require("jsonwebtoken");
@@ -8,7 +8,7 @@ const { users } = require("../database");
 require("dotenv").config();
 
 // Sign up
-router.post(
+authRouter.post(
   "/signup",
   [
     check("email", "Invalid email").isEmail(),
@@ -81,12 +81,12 @@ router.post(
 ///////////////////////////
 
 // Get all users
-router.get("/users", (req, res) => {
+authRouter.get("/users", (req, res) => {
   res.json(users);
 });
 
 // Log in
-router.post("/login", async (req, res) => {
+authRouter.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
   // Look for user email in the database
@@ -148,7 +148,7 @@ router.post("/login", async (req, res) => {
 let refreshTokens = [];
 
 // Create new access token from refresh token
-router.post("/token", async (req, res) => {
+authRouter.post("/token", async (req, res) => {
   const refreshToken = req.header("x-auth-token");
 
   // If token is not provided, send error message
@@ -199,11 +199,11 @@ router.post("/token", async (req, res) => {
 
 // Deauthenticate - log out
 // Delete refresh token
-router.delete("/logout", (req, res) => {
+authRouter.delete("/logout", (req, res) => {
   const refreshToken = req.header("x-auth-token");
 
   refreshTokens = refreshTokens.filter((token) => token !== refreshToken);
   res.sendStatus(204);
 });
 
-module.exports = router;
+module.exports = authRouter;
