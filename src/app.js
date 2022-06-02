@@ -9,8 +9,6 @@ const listsRouter = require("./lists/lists-router");
 const labelsRouter = require("./labels/labels-router");
 const auth = require("./auth/auth-service");
 
-const authRouter = require("./auth/auth-router");
-
 const app = express();
 
 const morganOption = NODE_ENV === "production" ? "tiny" : "common";
