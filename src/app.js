@@ -10,6 +10,7 @@ const labelsRouter = require("./labels/labels-router");
 // const authRouter = require("./auth/auth");
 
 const app = express();
+app.use(express.json());
 
 const morganOption = NODE_ENV === "production" ? "tiny" : "common";
 
