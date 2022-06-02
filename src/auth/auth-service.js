@@ -1,33 +1,25 @@
-const bcrypt = require('bcryptjs')
-const jwt = require('jsonwebtoken')
-const config = require('../config')
-
 const AuthService = {
-  getUserWithUserName(db, user_name) {
-    return db('hometohome3_users')
-      .where({ user_name })
-      .first()
+  getAllUsers(knex) {
+    return knex.select("*").from("hometohome3_users");
   },
-  comparePasswords(password, hash) {
-    return bcrypt.compare(password, hash)
+  insertUser(knex, newUser) {
+    return knex
+      .insert(newUser)
+      .into("hometohome3_users")
+      .returning("*")
+      .then((rows) => {
+        return rows[0];
+      });
   },
-  createJwt(subject, payload) {
-    return jwt.sign(payload, config.JWT_SECRET, {
-      subject,
-      algorithm: 'HS256',
-    })
+  getById(knex, id) {
+    return knex.from("hometohome3_users").select("*").where("id", id).first();
   },
-  verifyJwt(token) {
-    return jwt.verify(token, config.JWT_SECRET, {
-      algorithms: ['HS256'],
-    })
+  deleteUser(knex, id) {
+    return knex("hometohome3_users").where({ id }).delete();
   },
-  parseBasicToken(token) {
-    return Buffer
-      .from(token, 'base64')
-      .toString()
-      .split(':')
+  updateUser(knex, id, newUserFields) {
+    return knex("hometohome3_users").where({ id }).update(newUserFields);
   },
-}
+};
 
-module.exports = AuthService
+module.exports = AuthService;
