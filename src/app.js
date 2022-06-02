@@ -10,6 +10,7 @@ const labelsRouter = require("./labels/labels-router");
 // const auth = require("./auth/auth-service");
 
 const app = express();
+app.use(express.json());
 
 const morganOption = NODE_ENV === "production" ? "tiny" : "common";
 
@@ -24,6 +25,7 @@ app.get("/", (req, res) => {
 app.use("/api/addresses", addressesRouter);
 app.use("/api/lists", listsRouter);
 app.use("/api/labels", labelsRouter);
+app.use("/auth", require("./routes/auth"));
 // app.use("/auth", auth);
 
 app.use(function errorHandler(error, req, res, next) {

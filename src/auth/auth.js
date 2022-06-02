@@ -10,13 +10,13 @@ require("dotenv").config();
 router.post(
   "/signup",
   [
-    check("username", "Invalid username").isUsername(),
+    check("email", "Invalid email").isEmail(),
     check("password", "Password must be at least 6 chars long").isLength({
       min: 6,
     }),
   ],
   async (req, res) => {
-    const { username, password } = req.body;
+    const { email, password } = req.body;
 
     // Validate user input
     const errors = validationResult(req);
@@ -29,7 +29,7 @@ router.post(
 
     // Validate if user already exists
     let user = users.find((user) => {
-      return user.username === username;
+      return user.email === email;
     });
 
     if (user) {
@@ -38,7 +38,7 @@ router.post(
       return res.status(200).json({
         errors: [
           {
-            username: user.username,
+            email: user.email,
             msg: "The user already exists",
           },
         ],
@@ -51,15 +51,15 @@ router.post(
     const hashedPassword = await bcrypt.hash(password, salt);
     console.log("hashed password:", hashedPassword);
 
-    // Save username and password to database/array
+    // Save email and password to database/array
     users.push({
-      username,
+      email,
       password: hashedPassword,
     });
 
     // Do not include sensitive information in JWT
     const accessToken = await JWT.sign(
-      { username },
+      { email },
       process.env.ACCESS_TOKEN_SECRET,
       {
         expiresIn: "1m",
@@ -86,11 +86,11 @@ router.get("/users", (req, res) => {
 
 // Log in
 router.post("/login", async (req, res) => {
-  const { username, password } = req.body;
+  const { email, password } = req.body;
 
-  // Look for user username in the database
+  // Look for user email in the database
   let user = users.find((user) => {
-    return user.username === username;
+    return user.email === email;
   });
 
   // If user not found, send error message
@@ -111,7 +111,7 @@ router.post("/login", async (req, res) => {
     return res.status(401).json({
       errors: [
         {
-          msg: "Username or password is invalid",
+          msg: "Email or password is invalid",
         },
       ],
     });
@@ -119,7 +119,7 @@ router.post("/login", async (req, res) => {
 
   // Send JWT access token
   const accessToken = await JWT.sign(
-    { username },
+    { email },
     process.env.ACCESS_TOKEN_SECRET,
     {
       expiresIn: "1m",
@@ -128,7 +128,7 @@ router.post("/login", async (req, res) => {
 
   // Refresh token
   const refreshToken = await JWT.sign(
-    { username },
+    { email },
     process.env.REFRESH_TOKEN_SECRET,
     {
       expiresIn: "5m",
@@ -177,10 +177,10 @@ router.post("/token", async (req, res) => {
       refreshToken,
       process.env.REFRESH_TOKEN_SECRET
     );
-    // user = { username: 'jame@gmail.com', iat: 1633586290, exp: 1633586350 }
-    const { username } = user;
+    // user = { email: 'jame@gmail.com', iat: 1633586290, exp: 1633586350 }
+    const { email } = user;
     const accessToken = await JWT.sign(
-      { username },
+      { email },
       process.env.ACCESS_TOKEN_SECRET,
       { expiresIn: "1m" }
     );

@@ -1,10 +1,10 @@
 const users = [
   {
-    username: "orange",
+    email: "orange@gmail.com",
     password: "youglad",
   },
   {
-    username: "pop",
+    email: "pop@gmail.com",
     password: "peeseed!",
   },
 ];
