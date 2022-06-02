@@ -7,7 +7,7 @@ const { NODE_ENV } = require("./config");
 const addressesRouter = require("./addresses/addresses-router");
 const listsRouter = require("./lists/lists-router");
 const labelsRouter = require("./labels/labels-router");
-const auth = require("./auth/auth-service");
+// const auth = require("./auth/auth-service");
 
 const app = express();
 
@@ -24,7 +24,7 @@ app.get("/", (req, res) => {
 app.use("/api/addresses", addressesRouter);
 app.use("/api/lists", listsRouter);
 app.use("/api/labels", labelsRouter);
-app.use("/auth", auth);
+// app.use("/auth", auth);
 
 app.use(function errorHandler(error, req, res, next) {
   let response;
