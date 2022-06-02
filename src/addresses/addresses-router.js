@@ -1,7 +1,7 @@
 const express = require("express");
 const AddressesService = require("./addresses-service");
 const logger = require("../logger");
-const authToken = require("../middleware/authenticateToken");
+// const authToken = require("../middleware/authenticateToken");
 
 const addressesRouter = express.Router();
 const jsonParser = express.json();
