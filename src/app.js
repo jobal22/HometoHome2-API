@@ -6,8 +6,8 @@ const helmet = require("helmet");
 const { NODE_ENV } = require("./config");
 const addressesRouter = require("./addresses/addresses-router");
 const listsRouter = require("./lists/lists-router");
-const usersRouter = require("./users/users-router");
 const labelsRouter = require("./labels/labels-router");
+const auth = require("./auth/auth-service");
 
 const authRouter = require("./auth/auth-router");
 
@@ -26,9 +26,7 @@ app.get("/", (req, res) => {
 app.use("/api/addresses", addressesRouter);
 app.use("/api/lists", listsRouter);
 app.use("/api/labels", labelsRouter);
-app.use("/api/auth", authRouter);
-app.use("/api/users", usersRouter);
-app.use("/auth", require("./users/auth"));
+app.use("/api/auth", auth);
 
 app.use(function errorHandler(error, req, res, next) {
   let response;
