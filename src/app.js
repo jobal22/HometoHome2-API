@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 app.use("/api/addresses", addressesRouter);
 app.use("/api/lists", listsRouter);
 app.use("/api/labels", labelsRouter);
-app.use("/auth", require("./routes/auth"));
+app.use("/auth", require("./auth/auth-service"));
 // app.use("/auth", auth);
 
 app.use(function errorHandler(error, req, res, next) {
