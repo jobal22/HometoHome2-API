@@ -8,3 +8,5 @@ const users = [
     password: "peeseed!",
   },
 ];
+
+module.exports = { users };
