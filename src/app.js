@@ -7,8 +7,8 @@ const { NODE_ENV } = require("./config");
 const addressesRouter = require("./addresses/addresses-router");
 const listsRouter = require("./lists/lists-router");
 const labelsRouter = require("./labels/labels-router");
-const authRouter = require("./auth/auth-router");
-// const authRouter = require("./auth/auth");
+// const authRouter = require("./auth/auth-router");
+const authRouter = require("./auth/auth");
 
 const app = express();
 // app.use(express.json());

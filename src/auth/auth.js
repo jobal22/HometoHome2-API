@@ -1,10 +1,14 @@
 // const router = require("express").Router();
-// const { check, validationResult } = require("express-validator");
-// const bcrypt = require("bcrypt");
-// const JWT = require("jsonwebtoken");
-// const { users } = require("../database");
+const express = require("express");
+const { check, validationResult } = require("express-validator");
+const bcrypt = require("bcrypt");
+const JWT = require("jsonwebtoken");
+const { users } = require("../database");
+const AuthService = require("./auth-service");
+const authRouter = express.Router();
+const jsonParser = express.json();
 
-// require("dotenv").config();
+require("dotenv").config();
 
 // // Sign up
 // router.post(
@@ -72,19 +76,19 @@
 //   }
 // );
 
-// // Error status code
-// // 401 Unauthorized: it’s for authentication, not authorization. Server says "you're not authenticated".
-// // 403 Forbidden: it's for authorization. Server says "I know who you are,
-// //                but you just don’t have permission to access this resource".
+// Error status code
+// 401 Unauthorized: it’s for authentication, not authorization. Server says "you're not authenticated".
+// 403 Forbidden: it's for authorization. Server says "I know who you are,
+//                but you just don’t have permission to access this resource".
 
-// ///////////////////////////
+///////////////////////////
 
-// // Get all users
-// router.get("/users", (req, res) => {
-//   res.json(users);
-// });
+// Get all users
+authRouter.route.get("/users", (req, res) => {
+  res.json(users);
+});
 
-// // Log in
+// Log in
 // router.post("/login", async (req, res) => {
 //   const { email, password } = req.body;
 
@@ -205,4 +209,4 @@
 //   res.sendStatus(204);
 // });
 
-// module.exports = router;
+module.exports = router;
