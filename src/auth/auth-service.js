@@ -2,9 +2,9 @@ const UsersService = {
   getAllUsers(knex) {
     return knex.select("*").from("hometohome3_users");
   },
-  insertUser(knex, user) {
+  insertUser(knex, newUser) {
     return knex
-      .insert(user)
+      .insert(newUser)
       .into("hometohome3_users")
       .returning("*")
       .then((rows) => {
