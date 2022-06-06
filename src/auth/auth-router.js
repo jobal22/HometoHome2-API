@@ -6,144 +6,64 @@ const logger = require("../logger");
 const authRouter = express.Router();
 const jsonParser = express.json();
 
-authRouter.route("/users").get((req, res, next) => {
-  const knexInstance = req.app.get("db");
-  AuthService.getAllUsers(knexInstance)
-    .then((users) => {
-      res.json(users);
-    })
-    .catch(next);
-});
-//   .post(jsonParser, (req, res, next) => {
-//     const {
-//       team,
-//       team_leader,
-//       number,
-//       street,
-//       apt,
-//       city,
-//       state,
-//       zip,
-//       name,
-//       email,
-//       gospelpresentation,
-//       newsalvations,
-//       follow_up,
-//       notes,
-//     } = req.body;
-//     const newAddress = {
-//       team,
-//       team_leader,
-//       number,
-//       street,
-//       apt,
-//       city,
-//       state,
-//       zip,
-//       name,
-//       email,
-//       gospelpresentation,
-//       newsalvations,
-//       follow_up,
-//       notes,
-//     };
+authRouter
+  .route("/users")
+  .get((req, res, next) => {
+    const knexInstance = req.app.get("db");
+    AuthService.getAllUsers(knexInstance)
+      .then((users) => {
+        res.json(users);
+      })
+      .catch(next);
+  })
+  .post("/register", async (req, res) => {
+    // Our register logic starts here
+    try {
+      // Get user input
+      const { first_name, last_name, email, password } = req.body;
 
-//     for (const field of ["number", "street", "city", "state"]) {
-//       if (!newAddress[field]) {
-//         logger.error(`${field} is required`);
-//         return res.status(400).send(`'${field}' is required`);
-//       }
-//     }
+      // Validate user input
+      if (!(email && password && first_name && last_name)) {
+        res.status(400).send("All input is required");
+      }
 
-//     AuthService.insertAddress(req.app.get("db"), newAddress)
-//       // provides selected reading plan, as well as, an interactive comprehensive reading quiz.
-//       .then((address) => {
-//         res.status(201).location(`addresses/${address.id}`).json(address);
-//       })
-//       .catch(next);
-//   });
+      // check if user already exist
+      // Validate if user exist in our database
+      const oldUser = await User.findOne({ email });
 
-// authRouter
-//   .route("/:addressId")
-//   .all((req, res, next) => {
-//     AuthService.getById(req.app.get("db"), req.params.addressId)
-//       .then((address) => {
-//         if (!address) {
-//           return res.status(404).json({
-//             error: { message: `Address doesn't exist` },
-//           });
-//         }
-//         res.address = address;
-//         next();
-//       })
-//       .catch(next);
-//   })
+      if (oldUser) {
+        return res.status(409).send("User Already Exist. Please Login");
+      }
 
-//   .get((req, res, next) => {
-//     const knexInstance = req.app.get("db");
-//     AuthService.getById(knexInstance, req.params.addressId)
-//       .then((address) => {
-//         if (!address) {
-//           return res.status(404).json({
-//             error: { message: `Address doesn't exist` },
-//           });
-//         }
-//         res.json(address);
-//       })
-//       .catch(next);
-//   })
+      //Encrypt user password
+      encryptedPassword = await bcrypt.hash(password, 10);
 
-//   .delete((req, res, next) => {
-//     AuthService.deleteAddress(req.app.get("db"), req.params.addressId)
-//       .then((numRowsAffected) => {
-//         res.status(204).end();
-//       })
-//       .catch(next);
-//   })
+      // Create user in our database
+      const user = await User.create({
+        first_name,
+        last_name,
+        email: email.toLowerCase(), // sanitize: convert email to lowercase
+        password: encryptedPassword,
+      });
 
-//   .patch(jsonParser, (req, res, next) => {
-//     const {
-//       team,
-//       team_leader,
-//       number,
-//       street,
-//       apt,
-//       city,
-//       state,
-//       zip,
-//       name,
-//       email,
-//       gospelpresentation,
-//       newsalvations,
-//       follow_up,
-//       notes,
-//     } = req.body;
-//     const addressToUpdate = {
-//       team,
-//       team_leader,
-//       number,
-//       street,
-//       apt,
-//       city,
-//       state,
-//       zip,
-//       name,
-//       email,
-//       gospelpresentation,
-//       newsalvations,
-//       follow_up,
-//       notes,
-//     };
+      // Create token
+      const token = jwt.sign(
+        { user_id: user._id, email },
+        process.env.TOKEN_KEY,
+        {
+          expiresIn: "2h",
+        }
+      );
+      // save user token
+      user.token = token;
 
-//     AuthService.updateAddress(
-//       req.app.get("db"),
-//       req.params.addressId,
-//       addressToUpdate
-//     )
-//       .then((numRowsAffected) => {
-//         res.status(204).end();
-//       })
-//       .catch(next);
-//   });
+      // return new user
+      AuthService.insertAddress(req.app.get("db"), user);
+      res.status(201).json(user);
+    } catch (err) {
+      console.log(err);
+    }
+    // Our register logic ends here
+  });
 
 module.exports = authRouter;
