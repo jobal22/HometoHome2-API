@@ -1,4 +1,4 @@
-const User = {
+const UsersService = {
   getAllUsers(knex) {
     return knex.select("*").from("hometohome3_users");
   },
@@ -22,4 +22,4 @@ const User = {
   },
 };
 
-module.exports = User;
+module.exports = UsersService;
