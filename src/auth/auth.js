@@ -84,7 +84,7 @@ require("dotenv").config();
 ///////////////////////////
 
 // Get all users
-authRouter.route.get("/users", (req, res) => {
+authRouter.route("/users").get((req, res) => {
   res.json(users);
 });
 
