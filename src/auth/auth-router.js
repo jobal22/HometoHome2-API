@@ -13,6 +13,22 @@ authRouter.route("/users").get((req, res, next) => {
       res.json(users);
     })
     .catch(next);
-});
-
+})
+  .post(jsonParser, (req, res, next) => {
+    const { email, password } = req.body;
+    if (!(email && password)) {
+      res.status(400).send("All input is required");
+    }
+    const user = await AuthService.findOne({ email });
+    if (user && (await bcrpt.compare(password, user.password))) {
+      const token = jwt.sign(
+        { id: user.id, email },
+        process.env.TOKEN_KEY,
+        { expiresIn: "2h", }
+      )
+    };
+    user.token = token;
+    res.status(200).json(user);
+  
+  })
 module.exports = authRouter;
