@@ -8,7 +8,6 @@ const addressesRouter = require("./addresses/addresses-router");
 const listsRouter = require("./lists/lists-router");
 const labelsRouter = require("./labels/labels-router");
 const authRouter = require("./auth/auth-router");
-const authRouter = require("./auth/auth-router");
 const user = require("./users/users");
 
 const app = express();
