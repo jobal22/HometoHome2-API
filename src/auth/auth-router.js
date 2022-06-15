@@ -18,7 +18,7 @@ authRouter.route("/").get((req, res, next) => {
 authRouter.route("/register").post(async (req, res) => {
   const { first_name, last_name, email, username, password } = req.body;
   try {
-    const data = await Database_URL.query(
+    const data = await AuthService.query(
       `SELECT * FROM users WHERE email= $1;`,
       [email]
     ); //Checking if user already exists
@@ -44,7 +44,7 @@ authRouter.route("/register").post(async (req, res) => {
 
         //Inserting data into the database
 
-        Database_URL.query(
+        AuthService.query(
           `INSERT INTO users (first_name, last_name, email, username, password) VALUES ($1,$2,$3,$4);`,
           [
             user.first_name,
@@ -89,7 +89,7 @@ authRouter.route("/register").post(async (req, res) => {
 authRouter.route("/login").post(async (req, res) => {
   const { username, password } = req.body;
   try {
-    const data = await Database_URL.query(
+    const data = await AuthService.query(
       `SELECT * FROM users WHERE email= $1;`,
       [email]
     ); //Verifying if the user exists in the database
