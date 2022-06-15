@@ -11,12 +11,11 @@ const UsersService = {
         return rows[0];
       });
   },
-  getByUsername(knex, username) {
+  getByUserName(knex, username) {
     return knex
       .from("hometohome3_users")
       .select("*")
-      .where("username", username)
-      .first();
+      .where("username", username);
   },
   deleteUser(knex, id) {
     return knex("hometohome3_users").where({ id }).delete();

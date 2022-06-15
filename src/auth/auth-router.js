@@ -89,7 +89,7 @@ authRouter.route("/register").post(async (req, res) => {
 authRouter.route("/login").post(async (req, res) => {
   const { username, password } = req.body;
   try {
-    const data = await AuthService.getByUsername(req.app.get("db"), username);
+    const data = await AuthService.getByUserName(req.app.get("db"), username);
     // const data = await AuthService.query(
     //   `SELECT * FROM users WHERE username= $1;`,
     //   [username]
