@@ -7,11 +7,12 @@ const { NODE_ENV } = require("./config");
 const addressesRouter = require("./addresses/addresses-router");
 const listsRouter = require("./lists/lists-router");
 const labelsRouter = require("./labels/labels-router");
-// const authRouter = require("./auth/auth-router");
-const authRouter = require("./auth/auth");
+const authRouter = require("./auth/auth-router");
+const authRouter = require("./auth/auth-router");
+const user = require("./users/users");
 
 const app = express();
-// app.use(express.json());
+app.use(express.json());
 
 const morganOption = NODE_ENV === "production" ? "tiny" : "common";
 
@@ -26,7 +27,8 @@ app.get("/", (req, res) => {
 app.use("/api/addresses", addressesRouter);
 app.use("/api/lists", listsRouter);
 app.use("/api/labels", labelsRouter);
-app.use("/api/auth", authRouter);
+// app.use("/api/user", user);
+app.use("/api/user", authRouter);
 
 // app.use("/auth", require("./auth/auth"));
 // app.use("/api/auth", authRouter);
