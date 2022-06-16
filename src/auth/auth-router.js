@@ -86,7 +86,7 @@ authRouter.route("/register").post(async (req, res) => {
     });
   }
 });
-authRouter.route("/login").post(jsonParser, (req, res) => {
+authRouter.route("/login").post(jsonParser, (req, res, next) => {
   const { username } = req.body;
   const newUsername = { username };
   AuthService.getByUserName(req.app.get("db"), newUsername)
