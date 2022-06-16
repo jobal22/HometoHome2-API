@@ -95,10 +95,11 @@ authRouter.route("/login").post(jsonParser, (req, res) => {
         return res.status(404).json({
           error: { message: `Address does exist!!` },
         });
+      } else (!username) {
+        res.status(404).json({
+          error: { message: `no workie!` },
+        });
       }
-      res.status(404).json({
-        error: { message: `no workie!` },
-      });
       next();
     })
     .catch(next);
