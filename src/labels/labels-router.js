@@ -1,7 +1,6 @@
 const express = require("express");
 const LabelsService = require("./labels-service");
 const logger = require("../logger");
-const { requireAuth } = require("../middleware/authenticateToken");
 
 const labelsRouter = express.Router();
 const jsonParser = express.json();
