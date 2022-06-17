@@ -38,6 +38,11 @@ function makeUsersArray() {
   ];
 }
 
+function makeArticlesFixtures() {
+  const testUsers = makeUsersArray();
+  return { testUsers };
+}
+
 function cleanTables(db) {
   return db.transaction((trx) =>
     trx
@@ -84,6 +89,7 @@ function makeAuthHeader(user, secret = process.env.JWT_SECRET) {
 module.exports = {
   makeUsersArray,
 
+  makeArticlesFixtures,
   cleanTables,
   makeAuthHeader,
   seedUsers,

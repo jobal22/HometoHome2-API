@@ -7,13 +7,7 @@ require("dotenv").config();
 
 process.env.TEST_DB_URL =
   process.env.TEST_DB_URL ||
-  "postgresql://dunder_mifflin@localhost/blogful-auth-test";
-
-const { expect } = require("chai");
-const supertest = require("supertest");
-
-global.expect = expect;
-global.supertest = supertest;
+  "postgres://nvlnuifk:F0AZ71EuraRyCWV8yisYcEqJm_shr3KW@ruby.db.elephantsql.com:5432/nvlnuifk";
 
 const { expect } = require("chai");
 const supertest = require("supertest");

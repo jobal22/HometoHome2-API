@@ -32,7 +32,7 @@ authRouter.post("/login", jsonBodyParser, (req, res, next) => {
           });
 
         const sub = dbUser.username;
-        const payload = { id: dbUser.id };
+        const payload = { user_id: dbUser.id };
         res.send({
           authToken: AuthService.createJwt(sub, payload),
         });
@@ -43,7 +43,7 @@ authRouter.post("/login", jsonBodyParser, (req, res, next) => {
 
 authRouter.post("/refresh", requireAuth, (req, res) => {
   const sub = req.user.username;
-  const payload = { id: req.user.id };
+  const payload = { user_id: req.user.id };
   res.send({
     authToken: AuthService.createJwt(sub, payload),
   });
