@@ -32,6 +32,7 @@ addressesRouter
       follow_up,
       notes,
       created_at,
+      prayer,
     } = req.body;
     const newAddress = {
       team,
@@ -49,6 +50,7 @@ addressesRouter
       follow_up,
       notes,
       created_at,
+      prayer,
     };
 
     for (const field of ["number", "street", "city", "state"]) {
@@ -121,6 +123,7 @@ addressesRouter
       follow_up,
       notes,
       created_at,
+      prayer,
     } = req.body;
     const addressToUpdate = {
       team,
@@ -138,6 +141,7 @@ addressesRouter
       follow_up,
       notes,
       created_at,
+      prayer,
     };
 
     AddressesService.updateAddress(
