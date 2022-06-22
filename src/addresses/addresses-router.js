@@ -33,6 +33,7 @@ addressesRouter
       notes,
       created_at,
       prayer,
+      already_saved,
       affiliation,
     } = req.body;
     const newAddress = {
@@ -52,6 +53,7 @@ addressesRouter
       notes,
       created_at,
       prayer,
+      already_saved,
       affiliation,
     };
 
@@ -126,6 +128,7 @@ addressesRouter
       notes,
       created_at,
       prayer,
+      already_saved,
       affiliation,
     } = req.body;
     const addressToUpdate = {
@@ -145,6 +148,7 @@ addressesRouter
       notes,
       created_at,
       prayer,
+      already_saved,
       affiliation,
     };
 
