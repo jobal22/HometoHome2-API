@@ -36,6 +36,7 @@ authRouter.post("/login", jsonBodyParser, (req, res, next) => {
         res.send({
           authToken: AuthService.createJwt(sub, payload),
           role: dbUser.role,
+          affiliation: dbUser.affiliation,
         });
       });
     })
