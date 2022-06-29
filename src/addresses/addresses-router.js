@@ -16,7 +16,6 @@ addressesRouter
       .catch(next);
   })
   .post(jsonParser, (req, res, next) => {
-    console.log(JSON.stringify(req.body));
     const {
       team,
       number,
