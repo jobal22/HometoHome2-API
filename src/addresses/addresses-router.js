@@ -18,10 +18,9 @@ addressesRouter
   .post(jsonParser, (req, res, next) => {
     const {
       team,
-      team_leader,
       number,
-      street,
       apt,
+      street,
       city,
       state,
       zip,
@@ -30,16 +29,16 @@ addressesRouter
       gospelpresentation,
       newsalvations,
       notes,
+      team_leader,
       created_at,
       prayer,
       affiliation,
     } = req.body;
     const newAddress = {
       team,
-      team_leader,
       number,
-      street,
       apt,
+      street,
       city,
       state,
       zip,
@@ -48,6 +47,7 @@ addressesRouter
       gospelpresentation,
       newsalvations,
       notes,
+      team_leader,
       created_at,
       prayer,
       affiliation,
