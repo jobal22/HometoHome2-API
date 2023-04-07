@@ -28,7 +28,7 @@ guestsRouter
       created_at,
     };
 
-    for (const field of ["nameFirst", "nameLast", "purpose"]) {
+    for (const field of ["namefirst", "namelast", "purpose"]) {
       if (!newGuest[field]) {
         logger.error(`${field} is required`);
         return res.status(400).send(`'${field}' is required`);
