@@ -16,7 +16,8 @@ guestsRouter
       .catch(next);
   })
   .post(jsonParser, (req, res, next) => {
-    const { nameFirst, nameLast, phone, email, purpose, notes } = req.body;
+    const { nameFirst, nameLast, phone, email, purpose, notes, created_at } =
+      req.body;
     const newGuest = {
       nameFirst,
       nameLast,
@@ -24,6 +25,7 @@ guestsRouter
       email,
       purpose,
       notes,
+      created_at,
     };
 
     for (const field of ["nameFirst", "nameLast", "purpose"]) {
@@ -80,7 +82,8 @@ guestsRouter
   })
 
   .patch(jsonParser, (req, res, next) => {
-    const { nameFirst, nameLast, phone, email, purpose, notes } = req.body;
+    const { nameFirst, nameLast, phone, email, purpose, notes, created_at } =
+      req.body;
     const guestToUpdate = {
       nameFirst,
       nameLast,
@@ -88,6 +91,7 @@ guestsRouter
       email,
       purpose,
       notes,
+      created_at,
     };
 
     GuestsService.updateGuest(
