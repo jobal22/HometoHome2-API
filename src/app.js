@@ -6,9 +6,10 @@ const helmet = require("helmet");
 const { NODE_ENV } = require("./config");
 const addressesRouter = require("./addresses/addresses-router");
 const listsRouter = require("./lists/lists-router");
-const labelsRouter = require("./labels/labels-router");
+// const labelsRouter = require("./labels/labels-router");
 const authRouter = require("./auth/auth-router");
 const usersRouter = require("./users/users-router");
+const guestsRouter = require("./guests/guests-router");
 
 const app = express();
 // app.use(express.json());
@@ -25,9 +26,10 @@ app.get("/", (req, res) => {
 
 app.use("/api/addresses", addressesRouter);
 app.use("/api/lists", listsRouter);
-app.use("/api/labels", labelsRouter);
+// app.use("/api/labels", labelsRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/users", usersRouter);
+app.use("/api/guests", guestsRouter);
 
 app.use(function errorHandler(error, req, res, next) {
   let response;

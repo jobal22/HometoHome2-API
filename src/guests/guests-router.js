@@ -1,0 +1,104 @@
+const express = require("express");
+const GuestsService = require("./guests-service");
+const logger = require("../logger");
+
+const guestsRouter = express.Router();
+const jsonParser = express.json();
+
+guestsRouter
+  .route("/")
+  .get((req, res, next) => {
+    const knexInstance = req.app.get("db");
+    GuestsService.getAllGuests(knexInstance)
+      .then((guests) => {
+        res.json(guests);
+      })
+      .catch(next);
+  })
+  .post(jsonParser, (req, res, next) => {
+    const { nameFirst, nameLast, phone, email, purpose, notes } = req.body;
+    const newGuest = {
+      nameFirst,
+      nameLast,
+      phone,
+      email,
+      purpose,
+      notes,
+    };
+
+    for (const field of ["nameFirst", "nameLast", "purpose"]) {
+      if (!newGuest[field]) {
+        logger.error(`${field} is required`);
+        return res.status(400).send(`'${field}' is required`);
+      }
+    }
+
+    GuestsService.insertGuest(req.app.get("db"), newGuest)
+      // provides selected reading plan, as well as, an interactive comprehensive reading quiz.
+      .then((guest) => {
+        res.status(201).location(`guests/${guest.id}`).json(guest);
+      })
+      .catch(next);
+  });
+
+guestsRouter
+  .route("/:guestId")
+  .all((req, res, next) => {
+    GuestsService.getById(req.app.get("db"), req.params.guestId)
+      .then((guest) => {
+        if (!guest) {
+          return res.status(404).json({
+            error: { message: `Guest doesn't exist` },
+          });
+        }
+        res.guest = guest;
+        next();
+      })
+      .catch(next);
+  })
+
+  .get((req, res, next) => {
+    const knexInstance = req.app.get("db");
+    GuestsService.getById(knexInstance, req.params.guestId)
+      .then((guest) => {
+        if (!guest) {
+          return res.status(404).json({
+            error: { message: `Guest doesn't exist` },
+          });
+        }
+        res.json(guest);
+      })
+      .catch(next);
+  })
+
+  .delete((req, res, next) => {
+    GuestsService.deleteGuest(req.app.get("db"), req.params.guestId)
+      .then((numRowsAffected) => {
+        res.status(204).end();
+      })
+      .catch(next);
+  })
+
+  .patch(jsonParser, (req, res, next) => {
+    const { nameFirst, nameLast, phone, email, purpose, notes } = req.body;
+    const guestToUpdate = {
+      nameFirst,
+      nameLast,
+      phone,
+      email,
+      purpose,
+      notes,
+    };
+
+    GuestsService.updateGuest(
+      req.app.get("db"),
+      req.params.guestId,
+      guestToUpdate
+    )
+      .then((numRowsAffected) => {
+        res.status(204).end();
+      })
+      .catch(next);
+  });
+
+module.exports = guestsRouter;
