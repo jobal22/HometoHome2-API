@@ -1,4 +1,4 @@
-const GuestService = {
+const GuestsService = {
   getAllGuests(knex) {
     return knex.select("*").from("guests");
   },
